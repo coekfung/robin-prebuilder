@@ -18,7 +18,9 @@ jobs:
           persist-credentials: false
       - name: Install Android tools
         run: |
-          sdkmanager "ndk;$(python3 -c 'import build; print(build.NDK)')" "cmake;$(python3 -c 'import build; print(build.CMAKE)')"
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" \
+            "ndk;$(python3 -c 'import build; print(build.NDK)')" \
+            "cmake;$(python3 -c 'import build; print(build.CMAKE)')"
       - name: Build ARM64 package
         run: python3 build.py
       - name: Verify archive
