@@ -1,0 +1,38 @@
+{
+  "librime": {
+    "url": "https://codeload.github.com/rime/librime/tar.gz/5365634b5c127be7eff693669de5c6973df2e575",
+    "sha256": "9444344cce5fcc23dba145d487a35e826b10b3795086c1f35e8c895f2fbff607"
+  },
+  "librime-lua": {
+    "url": "https://codeload.github.com/hchunhui/librime-lua/tar.gz/bebfd62163b108f697b8da9fff39194c5c8892a6",
+    "sha256": "e7f3548ff92a7b4b0effd78899f4b8e38b5561b94343f3a320c73997cdd059b2"
+  },
+  "leveldb": {
+    "url": "https://codeload.github.com/google/leveldb/tar.gz/bb74ef739973a70ca9f0d90788a1da89b788c0ad",
+    "sha256": "fa5cad533bef27fb0d693c10fe14b40c4b920813340d7c8aeccfa17c4fd2a73d"
+  },
+  "marisa": {
+    "url": "https://codeload.github.com/s-yata/marisa-trie/tar.gz/3e87d53b78e15f2f43783d5e376561a8c9722051",
+    "sha256": "c24516edc43be8049ef4e23e50a574d4670036fe3595c49c0f01d4d87ce58f57"
+  },
+  "opencc": {
+    "url": "https://codeload.github.com/BYVoid/OpenCC/tar.gz/025f371dc76b598d77384fbdab90c937471844d8",
+    "sha256": "8b27931630abab1136b7c3ee920e4a95e78cb84a3cab4670198172bc82104844"
+  },
+  "yaml-cpp": {
+    "url": "https://codeload.github.com/jbeder/yaml-cpp/tar.gz/56e3bb550c91fd7005566f19c079cb7a503223cf",
+    "sha256": "b8e01ea231a96d6984b0795f225281d1e9989f40ccd589568a051450f41e9151"
+  },
+  "lua": {
+    "url": "https://www.lua.org/ftp/lua-5.4.8.tar.gz",
+    "sha256": "4f18ddae154e793e46eeab727c59ef1c0c0c2b744e7b94219710d76f530629ae"
+  },
+  "rapidjson-license": {
+    "url": "https://raw.githubusercontent.com/Tencent/rapidjson/v1.1.0/license.txt",
+    "sha256": "a140e5d46fe734a1c78f1a3c3ef207871dd75648be71fdda8e309b23ab8b1f32"
+  },
+  "boost": {
+    "url": "https://archives.boost.io/release/1.90.0/source/boost_1_90_0.tar.bz2",
+    "sha256": "49551aff3b22cbc5c5a9ed3dbc92f0e23ea50a0f7325b0d198b705e8ee3fc305"
+  }
+}
