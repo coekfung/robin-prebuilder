@@ -67,7 +67,7 @@ def prepare_sources(offline):
         raise SystemExit("Rime version does not match locked source")
 
 
-def build(sdk, jobs, package):
+def build(sdk, jobs, package, thinlto):
     binaries = sdk / "cmake" / CMAKE / "bin"
     cmake = binaries / "cmake"
     ninja = binaries / "ninja"
@@ -75,11 +75,12 @@ def build(sdk, jobs, package):
     for required in (cmake, ninja, toolchain):
         if not required.is_file():
             raise SystemExit(f"Missing {required}. Install cmake;{CMAKE} and ndk;{NDK} via SDK Manager.")
-    native = BUILD / "native"
+    native = BUILD / ("native-thinlto" if thinlto else "native")
     subprocess.run([
         cmake, "-S", ROOT, "-B", native, "-G", "Ninja",
         f"-DCMAKE_MAKE_PROGRAM={ninja}", f"-DCMAKE_TOOLCHAIN_FILE={toolchain}",
         f"-DANDROID_ABI={ABI}", f"-DANDROID_PLATFORM=android-{API}",
+        f"-DROBIN_THINLTO={'ON' if thinlto else 'OFF'}",
         "-DANDROID_STL=c++_static", "-DCMAKE_BUILD_TYPE=Release", f"-DRIME_VERSION={RIME_VERSION}",
     ], check=True)
     subprocess.run([cmake, "--build", native, "--target", "rime", "--parallel", str(jobs)], check=True)
@@ -103,7 +104,7 @@ def package_licenses(package):
     (licenses / "utf8cpp.txt").write_text(utf8[:utf8.index("*/") + 2] + "\n")
 
 
-def package_release(package):
+def package_release(package, thinlto):
     native = package / ABI
     for name in LIBRARIES:
         if not (native / f"lib{name}.a").is_file():
@@ -113,10 +114,13 @@ def package_release(package):
         "librime": RIME_VERSION, "abi": ABI, "minSdk": API,
         "ndk": NDK, "cmake": CMAKE, "sources": SOURCES,
     }
+    if thinlto:
+        metadata["lto"] = "thin"
     (package / "manifest.json").write_text(json.dumps(metadata, indent=2) + "\n")
     dist = ROOT / "dist"
     dist.mkdir(exist_ok=True)
-    target = dist / f"robin-rime-{RIME_VERSION}-{ABI}.zip"
+    suffix = "-thinlto" if thinlto else ""
+    target = dist / f"robin-rime-{RIME_VERSION}-{ABI}{suffix}.zip"
     with ZipFile(target, "w") as archive:
         for file in sorted(package.rglob("*")):
             if file.is_file():
@@ -133,6 +137,7 @@ def main():
     default_sdk = Path.home() / ("Library/Android/sdk" if sys.platform == "darwin" else "Android/Sdk")
     parser.add_argument("--sdk", type=Path, default=os.environ.get("ANDROID_HOME", default_sdk))
     parser.add_argument("--offline", action="store_true", help="Use only previously downloaded sources")
+    parser.add_argument("--thinlto", action="store_true", help="Build ThinLTO archives for release linking")
     parser.add_argument("-j", "--jobs", type=int, default=min(6, os.cpu_count() or 1))
     args = parser.parse_args()
     if args.jobs < 1:
@@ -140,8 +145,8 @@ def main():
     prepare_sources(args.offline)
     with TemporaryDirectory(dir=BUILD) as temporary:
         package = Path(temporary)
-        build(args.sdk.resolve(), args.jobs, package)
-        package_release(package)
+        build(args.sdk.resolve(), args.jobs, package, args.thinlto)
+        package_release(package, args.thinlto)
 
 
 if __name__ == "__main__":
