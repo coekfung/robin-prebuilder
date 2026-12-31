@@ -44,6 +44,7 @@ configure_file("${src}/librime/src/rime/build_config.h.in" include/rime/build_co
 file(GLOB_RECURSE engine_sources "${src}/librime/src/rime/*.cc")
 file(GLOB_RECURSE plugin_sources "${src}/librime-lua/src/*.cc" "${src}/librime-lua/src/*.c")
 add_library(rime STATIC
+    src/robin_rime_api.cpp
     "${src}/librime/src/rime_api.cc"
     "${src}/librime/src/rime_api_stdbool.cc"
     ${engine_sources} ${plugin_sources}
@@ -55,4 +56,9 @@ target_compile_definitions(rime PRIVATE RIME_VERSION="${RIME_VERSION}" "RIME_EXT
 target_link_libraries(rime PUBLIC lua_static leveldb libopencc marisa yaml-cpp log dl)
 
 install(TARGETS rime lua_static leveldb libopencc marisa yaml-cpp ARCHIVE DESTINATION "${ANDROID_ABI}")
-install(FILES "${src}/librime/src/rime_api.h" "${src}/librime/src/rime_levers_api.h" DESTINATION "${ANDROID_ABI}")
+install(FILES
+    "${src}/librime/src/rime_api.h"
+    "${src}/librime/src/rime_levers_api.h"
+    src/robin_rime_api.h
+    DESTINATION "${ANDROID_ABI}"
+)
